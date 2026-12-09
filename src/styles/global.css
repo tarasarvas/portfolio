@@ -650,19 +650,78 @@ a {
 @media screen and (max-width: 991px) {
   .navigation-div-block { align-items: center; padding-left: 0; padding-right: 0; }
   .menu-button { display: inline-flex; align-items: center; }
+  /* Full-screen white panel that slides in from the right. It is anchored to the
+     navbar (which is fixed to the viewport) and covers the header area too, so no
+     page content shows through. The logo and menu button sit above it (z-index)
+     and never move. */
   .nav-menu {
     position: absolute;
-    top: 100%;
+    top: 0;
     left: 0;
-    right: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--color-bg-muted);
-    padding: 24px 0;
-    display: none;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    background-color: var(--color-bg);
+    /* clear the 80px header row (+1px border), then breathing room */
+    padding: 105px var(--gutter) max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    visibility: hidden; /* keeps off-screen links out of the tab order */
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
   }
-  .nav-menu.is-open { display: flex; }
+  .nav-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  /* Hamburger morphs into an X while the drawer is open */
+  .menu-button svg line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .menu-button[aria-expanded="true"] svg line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-button[aria-expanded="true"] svg line:nth-child(2) { opacity: 0; }
+  .menu-button[aria-expanded="true"] svg line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .brand,
+  .menu-button { position: relative; z-index: 2; }
+  /* Lock page scroll behind the full-screen menu */
+  html.nav-open { overflow: hidden; }
+
+  /* Let Photos and Contact be direct items of the column so Contact can sit at the bottom */
+  .nav-photos-cluster { display: contents; }
+  .nav-photos-popover { display: none; } /* hover tooltip doesn't apply in the full-screen menu */
+
+  /* Work / About / Photos: 2x the normal 15px button text, left-aligned */
+  .nav-menu .button--tertiary {
+    justify-content: flex-start;
+    padding: 6px 0;
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: -0.01em;
+    border-radius: 0;
+  }
+  .nav-menu .button--tertiary:hover,
+  .nav-menu .button--tertiary:active { background-color: transparent; }
+  .nav-menu .button--icon { gap: 8px; }
+  .nav-menu .button--icon img { width: 24px; height: 24px; }
+
+  /* Contact: full-width button pinned to the bottom */
+  .nav-menu .button--secondary {
+    margin-top: auto;
+    padding: 16px;
+    font-size: 18px;
+    line-height: 24px;
+  }
   .card-grid.benefits { grid-template-rows: auto auto; grid-template-columns: 1fr 1fr; }
   .card-grid.small { grid-template-columns: 1fr 1fr; }
   .section.benefits { align-items: stretch; }
@@ -693,6 +752,7 @@ a {
 
 @media screen and (max-width: 479px) {
   .navbar { padding-left: 24px; padding-right: 24px; }
+  .nav-menu { padding-left: 24px; padding-right: 24px; } /* keep links aligned with the logo */
   .hero { margin-left: 16px; margin-right: 16px; }
   .hero-image { margin-left: -16px; padding-bottom: 0; }
   .hero-header { font-size: 40px; line-height: 48px; }
