@@ -10,7 +10,7 @@ const contactHref = 'mailto:tarasarvas@gmail.com?subject=Loved%20Your%20Portfoli
 const chapters = [
   {
     key: 'ukraine',
-    map: '/images/Portfolio-Assets_Ukraine.png',
+    map: '/images/Ukraine.png',
     heading: 'Born and Raised in<br>Lviv, Ukraine',
     lines: [
       'Started my adult life with an Engineering degree',
@@ -20,7 +20,7 @@ const chapters = [
   },
   {
     key: 'poland',
-    map: '/images/Portfolio-Assets_Poland.png',
+    map: '/images/Poland.png',
     heading: 'Took a Train to<br>Wroclaw, Poland',
     lines: [
       "Obtained a Master's degree in Engineering",
@@ -30,12 +30,22 @@ const chapters = [
   },
   {
     key: 'illinois',
-    map: '/images/Portfolio-Assets_Illinois.png',
+    map: '/images/Illinois.png',
     heading: 'Took a Plane to<br>Chicago, Illinois',
     lines: [
       'Led a team of designers to produce multiple <strong data-reveal="hospitality">hospitality projects</strong> across the US',
-      'Learned the art of digital design at FlatIron School x Designation',
-      'Designed products for both <strong data-reveal="tech">startups and enterprises</strong>',
+      'Switched from architecture into product design',
+      'Designed products at <strong data-reveal="startups">startups</strong>, then joined Box',
+    ],
+  },
+  {
+    key: 'california',
+    map: '/images/California.png',
+    heading: 'Moved to<br>San Francisco, California',
+    lines: [
+      'Kept leading design for Hubs and Notes at <strong data-reveal="box">Box</strong>',
+      'Fell for the weather and a <strong data-reveal="vespa">Vespa</strong> to match ;)',
+      'Built my <a href="https://photos.tarasarvas.com" target="_blank" rel="noopener noreferrer"><strong>Photos</strong></a> project',
     ],
   },
 ];
@@ -46,7 +56,7 @@ const reveals = [
   { key: 'photography', src: '/images/Photo.jpeg', alt: 'A black and white macro shot of a dragonfly' },
   { key: 'catan', src: '/images/Adobe-Express---file-1.png', alt: 'A custom Settlers of Catan board' },
   { key: 'hospitality', src: '/images/BN.jpeg', alt: 'A ping-pong social club called Spin in Washington D.C.' },
-  { key: 'tech', src: '/images/Weird-Image.jpeg', alt: 'A product design shot' },
+  { key: 'startups', src: '/images/Weird-Image.jpeg', alt: 'Product design work from startups' },
 ];
 ---
 
@@ -56,20 +66,21 @@ const reveals = [
       <div class="div-block-5">
         <h2 class="_2-column-header warning">Who am I?</h2>
         <p class="_2-column-paragraph">
-          With over <strong>10 years</strong> of design experience, I specialize in bridging user needs and
-          product goals through research-driven decisions. My engineering background helps me break down
-          problems logically, and my curiosity keeps me learn and improve every day.
+          I’ve spent a <strong>decade</strong> designing for people, first buildings, then products. I focus
+          on <strong>0→1</strong> work: unclear problems, limited resources, and designing experiences that
+          are still well-thought-out and produced with care.
         </p>
         <p class="_2-column-paragraph warning">
-          Currently I lead the collaboration apps team at Box, building a secure, AI-powered content
-          management platform for enterprises.
+          After startups (including as the founding designer at <strong>oak9</strong>), I now lead
+          <strong>Hubs</strong> and <strong>Notes</strong> at <strong>Box</strong>, AI-powered products that
+          help enterprise teams collaborate.
         </p>
       </div>
       <img src="/images/My-Image.png" loading="lazy" alt="Taras Sarvas" class="image-6" />
     </div>
   </div>
 
-  <div class="case-study-section gray">
+  <div class="case-study-section gray" data-texture="dots">
     <div class="case-study-block left-right-element about">
       <div class="left-column">
         {chapters.map((c, i) => (
@@ -167,8 +178,11 @@ const reveals = [
     sync();
 
     document.querySelectorAll('[data-reveal]').forEach((word) => {
-      word.style.cursor = 'help';
-      word.addEventListener('mouseenter', () => show(word.dataset.reveal));
+      word.style.cursor = 'default';
+      word.addEventListener('mouseenter', () => {
+        const key = word.dataset.reveal;
+        if (pics.has(key)) show(key);
+      });
       word.addEventListener('mouseleave', () => show(activeChapter));
     });
   }

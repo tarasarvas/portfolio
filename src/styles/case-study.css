@@ -472,7 +472,8 @@ body:has(.case-study-hero-section.nav-fade) .navbar:not(.is-frosted) {
 }
 .sliding-image { object-fit: fill; border-radius: 16px; width: 75%; }
 .sliding-image.hide { width: 100%; display: none; }
-.sliding-image.about { background-color: var(--color-surface); width: 100%; }
+/* Transparent PNGs (maps + reveal photos) should show the dotted section through */
+.sliding-image.about { background-color: transparent; width: 100%; }
 .bold-paragraph { color: var(--color-ink); text-align: left; font-size: 21px; text-decoration: none; }
 .bold-paragraph.link { text-decoration: underline; }
 

@@ -379,12 +379,14 @@ a {
   background-image: none;
 }
 /* Soft Moleskine-style dots — 16px pitch (matches design-system 8pt × 2) */
-.hero-section[data-texture='dots'] {
+.hero-section[data-texture='dots'],
+.case-study-section[data-texture='dots'] {
   background-image: radial-gradient(circle, rgba(18, 32, 41, 0.12) 1px, transparent 1.2px);
   background-size: 16px 16px;
 }
 /* Notebook dots — 24px pitch */
-.hero-section[data-texture='dots-dense'] {
+.hero-section[data-texture='dots-dense'],
+.case-study-section[data-texture='dots-dense'] {
   background-image: radial-gradient(circle, rgba(18, 32, 41, 0.14) 1px, transparent 1.15px);
   background-size: 24px 24px;
 }
@@ -604,8 +606,8 @@ a {
 }
 .footer-card.left { flex-direction: row; align-items: center; display: flex; }
 .footer-card.middle { text-align: center; justify-content: center; align-items: center; display: flex; }
-.footer-card.right { flex-direction: row; justify-content: flex-end; align-items: center; display: flex; }
-.footer-link { width: 32px; margin-left: 8px; }
+.footer-card.right { flex-direction: row; justify-content: flex-end; align-items: center; display: flex; gap: 8px; }
+.footer-link { width: 32px; }
 .footer-text {
   padding-left: 8px;
   display: flex;
@@ -723,6 +725,7 @@ a {
     line-height: 24px;
   }
   .card-grid.benefits { grid-template-rows: auto auto; grid-template-columns: 1fr 1fr; }
+  .card-grid.benefits > :last-child { grid-column: 1 / -1; }
   .card-grid.small { grid-template-columns: 1fr 1fr; }
   .section.benefits { align-items: stretch; }
   .section.contact { padding-top: 64px; padding-bottom: 64px; }
@@ -735,6 +738,10 @@ a {
   .contact-me-text { text-align: left; }
   ._18px-regular.contact { text-align: left; }
   .footer-card.middle { display: none; }
+  /* Middle column is gone — collapse to two columns and keep social left-aligned
+     so it doesn't float in the empty center of the old 3-col grid. */
+  .footer-grid { grid-template-columns: auto 1fr; }
+  .footer-card.right { justify-content: flex-start; }
   .home-page-header { text-align: left; margin-left: 0; margin-right: 0; }
   .hidden-image { display: none; }
 }
@@ -745,7 +752,7 @@ a {
   .card-grid.benefits { grid-template-columns: 1fr 1fr; }
   .contact-me { flex-direction: column; align-items: flex-end; }
   .contact-me-text { max-width: 100%; padding-top: 48px; padding-left: 0; padding-right: 0; }
-  .footer-grid { grid-row-gap: 32px; grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-row-gap: 32px; grid-template-columns: auto 1fr; }
   .b2-bold.disappear { display: none; }
   .section.contact { padding-top: 0; }
 }
