@@ -419,7 +419,8 @@ body:has(.case-study-hero-section.nav-fade) .navbar:not(.is-frosted) {
   padding-top: 80px;
   padding-bottom: 0;
 }
-.image-6 { max-width: 100%; border-radius: var(--radius-md); }
+/* No border-radius — the stamp crop lives in the PNG alpha; rounding clips the photo. */
+.image-6 { max-width: 100%; }
 .div-block-5 { }
 
 .left-column { width: 50%; }
