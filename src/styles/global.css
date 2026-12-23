@@ -268,7 +268,7 @@ a {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(4px);
+  transform: translateY(-4px);
   transition: opacity .15s ease, transform .15s ease, visibility .15s;
 }
 .nav-photos:hover ~ .nav-photos-popover,
